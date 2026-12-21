@@ -13,6 +13,8 @@ class ConfigCollectionTile extends StatelessWidget {
     required this.script,
     required this.onTap,
     required this.onTogglePower,
+    required this.isPinned,
+    required this.onTogglePin,
     required this.onRename,
     required this.onExport,
     required this.onDelete,
@@ -24,6 +26,8 @@ class ConfigCollectionTile extends StatelessWidget {
   final ScriptModel script;
   final VoidCallback onTap;
   final VoidCallback onTogglePower;
+  final bool isPinned;
+  final VoidCallback onTogglePin;
   final VoidCallback onRename;
   final VoidCallback onExport;
   final VoidCallback onDelete;
@@ -91,6 +95,8 @@ class ConfigCollectionTile extends StatelessWidget {
                                 onTogglePower: onTogglePower,
                               ),
                               popupButton: _ActionMenuButton(
+                                isPinned: isPinned,
+                                onTogglePin: onTogglePin,
                                 onRename: onRename,
                                 onExport: onExport,
                                 onDelete: onDelete,
@@ -272,11 +278,15 @@ class _PowerButton extends StatelessWidget {
 
 class _ActionMenuButton extends StatelessWidget {
   const _ActionMenuButton({
+    required this.isPinned,
+    required this.onTogglePin,
     required this.onRename,
     required this.onExport,
     required this.onDelete,
   });
 
+  final bool isPinned;
+  final VoidCallback onTogglePin;
   final VoidCallback onRename;
   final VoidCallback onExport;
   final VoidCallback onDelete;
@@ -290,6 +300,10 @@ class _ActionMenuButton extends StatelessWidget {
         tooltip: '',
         icon: const Icon(Icons.more_vert_rounded, size: 18),
         onSelected: (value) async {
+          if (value == 'pin') {
+            onTogglePin();
+            return;
+          }
           if (value == 'rename') {
             onRename();
             return;
@@ -301,6 +315,10 @@ class _ActionMenuButton extends StatelessWidget {
           onDelete();
         },
         itemBuilder: (context) => [
+          PopupMenuItem(
+            value: 'pin',
+            child: Text((isPinned ? I18n.unpinScript : I18n.pinScript).tr),
+          ),
           PopupMenuItem(value: 'rename', child: Text(I18n.rename.tr)),
           PopupMenuItem(value: 'export', child: Text(I18n.configExport.tr)),
           PopupMenuItem(value: 'delete', child: Text(I18n.delete.tr)),

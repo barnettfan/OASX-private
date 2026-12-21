@@ -102,6 +102,8 @@ final Map<String, String> _cn_ui = {
   I18n.copySuccess: '复制成功',
   I18n.rename: '重命名',
   I18n.delete: '删除',
+  I18n.pinScript: '置顶',
+  I18n.unpinScript: '取消置顶',
   I18n.cancel: '取消',
   I18n.confirm: '确定',
   I18n.selectAll: '全选',

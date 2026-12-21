@@ -83,6 +83,8 @@ class DesktopWorkbench extends StatefulWidget {
     required this.onRefreshScripts,
     required this.onActivateScript,
     required this.onTogglePower,
+    required this.isScriptPinned,
+    required this.onToggleScriptPin,
     required this.onRenameScript,
     required this.onExportScript,
     required this.onDeleteScript,
@@ -102,6 +104,8 @@ class DesktopWorkbench extends StatefulWidget {
   final VoidCallback onRefreshScripts;
   final Future<void> Function(String) onActivateScript;
   final Future<void> Function(String, bool) onTogglePower;
+  final bool Function(String) isScriptPinned;
+  final void Function(String) onToggleScriptPin;
   final Future<void> Function(String) onRenameScript;
   final Future<void> Function(String) onExportScript;
   final Future<void> Function(String) onDeleteScript;
@@ -648,6 +652,9 @@ class _DesktopWorkbenchState extends State<DesktopWorkbench> {
                       case 'rename':
                         widget.onRenameScript(script.name);
                         break;
+                      case 'pin':
+                        widget.onToggleScriptPin(script.name);
+                        break;
                       case 'export':
                         widget.onExportScript(script.name);
                         break;
@@ -659,11 +666,23 @@ class _DesktopWorkbenchState extends State<DesktopWorkbench> {
                         break;
                     }
                   },
-                  itemBuilder: (_) => const [
-                    PopupMenuItem(value: 'rename', child: Text('重命名')),
-                    PopupMenuItem(value: 'export', child: Text('导出配置')),
-                    PopupMenuItem(value: 'delete', child: Text('删除配置')),
-                    PopupMenuItem(value: 'manage', child: Text('调整计划 / 管理脚本')),
+                  itemBuilder: (_) => [
+                    PopupMenuItem(
+                      value: 'pin',
+                      child: Text(
+                        (widget.isScriptPinned(script.name)
+                                ? I18n.unpinScript
+                                : I18n.pinScript)
+                            .tr,
+                      ),
+                    ),
+                    const PopupMenuItem(value: 'rename', child: Text('重命名')),
+                    const PopupMenuItem(value: 'export', child: Text('导出配置')),
+                    const PopupMenuItem(value: 'delete', child: Text('删除配置')),
+                    const PopupMenuItem(
+                      value: 'manage',
+                      child: Text('调整计划 / 管理脚本'),
+                    ),
                   ],
                   child: const Padding(
                     padding: EdgeInsets.all(6),

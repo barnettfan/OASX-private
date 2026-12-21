@@ -28,6 +28,7 @@ extension ScriptServiceConfigX on ScriptService {
     if (!ret) {
       return false;
     }
+    replacePinnedScript(oldName, newName);
     await _disposeConfigRuntime(oldName);
     await refreshScriptsFromServer();
     await _connectKnownConfig(newName);
@@ -40,6 +41,7 @@ extension ScriptServiceConfigX on ScriptService {
     if (!ret) {
       return false;
     }
+    removePinnedScript(name);
     await _disposeConfigRuntime(name);
     await refreshScriptsFromServer();
     return true;

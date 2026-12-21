@@ -75,6 +75,7 @@ class I18n {
       deployFileExportFailed = 'deploy_file_export_failed',
       rename = 'Rename';
   static const String delete = 'Delete', cancel = 'Cancel', confirm = 'Confirm';
+  static const String pinScript = 'Pin script', unpinScript = 'Unpin script';
   static const String retry = 'Retry',
       back = 'Back',
       selectAll = 'Select all',

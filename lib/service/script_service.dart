@@ -19,6 +19,7 @@ import 'package:oasx/modules/log/script_log_browser_controller.dart';
 part 'script_service_ws.dart';
 part 'script_service_auto.dart';
 part 'script_service_config.dart';
+part 'script_service_pin.dart';
 
 class ScriptService extends GetxService {
   // ignore: unused_field
@@ -27,6 +28,7 @@ class ScriptService extends GetxService {
   final scriptModelMap = <String, ScriptModel>{}.obs;
   final scriptOrderList = <String>[].obs;
   final autoScriptList = <String>[].obs;
+  final pinnedScriptList = <String>[].obs;
 
   bool get _shouldSkipBackendReload {
     return PlatformUtils.isWeb && !ApiClient().hasConfiguredBackendAddress;
@@ -35,6 +37,7 @@ class ScriptService extends GetxService {
   @override
   Future<void> onInit() async {
     _loadAutoScriptListFromStorage();
+    _loadPinnedScriptListFromStorage();
     await reloadFromServer();
     super.onInit();
   }
@@ -84,6 +87,7 @@ class ScriptService extends GetxService {
     scriptModelMap.remove(name);
     wsService.close(name);
     autoScriptList.removeWhere((e) => e == name);
+    removePinnedScript(name);
     scriptOrderList.removeWhere((e) => e == name);
   }
 
@@ -105,6 +109,7 @@ class ScriptService extends GetxService {
     for (final name in stale) {
       deleteScriptModel(name);
     }
+    _applyPinnedScriptOrder();
   }
 
   ScriptModel? findScriptModel(String name) {

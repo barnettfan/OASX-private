@@ -49,6 +49,11 @@ class ConfigWorkbench extends StatelessWidget {
               sourceScript: scriptName,
               enable: enable,
             ),
+        isScriptPinned: scriptService.isScriptPinned,
+        onToggleScriptPin: (scriptName) => scriptService.setScriptPinned(
+          scriptName,
+          !scriptService.isScriptPinned(scriptName),
+        ),
         onRenameScript: (scriptName) => _renameScript(context, scriptName),
         onExportScript: _exportScript,
         onDeleteScript: (scriptName) => _deleteScript(context, scriptName),
@@ -101,6 +106,11 @@ class ConfigWorkbench extends StatelessWidget {
           onTogglePower: (name, enable) => controller.applySelectionPowerToggle(
             sourceScript: name,
             enable: enable,
+          ),
+          isScriptPinned: scriptService.isScriptPinned,
+          onToggleScriptPin: (scriptName) => scriptService.setScriptPinned(
+            scriptName,
+            !scriptService.isScriptPinned(scriptName),
           ),
           onRenameScript: (name) => _renameScript(context, name),
           onExportScript: _exportScript,

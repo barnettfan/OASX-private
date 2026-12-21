@@ -404,6 +404,7 @@ void main() {
     'content-sized headers, centered distribution and horizontal overflow at 1600 and 1200',
     (tester) async {
       final controller = setup();
+      Get.find<ScriptService>().setScriptPinned('CDB', true);
       final boundary = GlobalKey();
       tester.view.resetPhysicalSize();
       tester.view.devicePixelRatio = 1;
@@ -448,6 +449,8 @@ void main() {
           lessThan(tester.getCenter(find.byTooltip('新增脚本')).dx),
         );
         expect(find.byTooltip(I18n.turnOnTheLinker.tr), findsOneWidget);
+        expect(find.byKey(const ValueKey('instance-pin-CDB')), findsOneWidget);
+        expect(find.byKey(const ValueKey('instance-pin-CDB-1')), findsNothing);
         await tester.tap(linker);
         await tester.pump();
         expect(controller.isLinkModeEnabled.value, isTrue);

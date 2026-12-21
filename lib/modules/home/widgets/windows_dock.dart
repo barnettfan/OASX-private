@@ -566,7 +566,9 @@ extension _WindowsDock on _DesktopWorkbenchState {
                       destinationConfig: s.name,
                     );
                   },
-                  builder: (c, candidates, _) => Material(
+                  builder: (c, candidates, _) => Stack(
+                    children: [
+                      Material(
                     color: candidates.isNotEmpty
                         ? colors.primary.withValues(alpha: .32)
                         : active
@@ -641,6 +643,20 @@ extension _WindowsDock on _DesktopWorkbenchState {
                         ],
                       ),
                     ),
+                      ),
+                      if (Get.find<ScriptService>().isScriptPinned(s.name))
+                        Positioned(
+                          key: ValueKey('instance-pin-${s.name}'),
+                          top: 0,
+                          left: 0,
+                          child: IgnorePointer(
+                            child: CustomPaint(
+                              size: const Size(14, 14),
+                              painter: _PinnedInstanceMarkerPainter(),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                 );
               });
@@ -1085,6 +1101,24 @@ extension _WindowsDock on _DesktopWorkbenchState {
         child: content,
       ),
     );
+  }
+}
+
+/// Paints the orange right triangle attached to the top-left corner of a pinned entry.
+class _PinnedInstanceMarkerPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..moveTo(0, 0)
+      ..lineTo(size.width, 0)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(path, Paint()..color = const Color(0xffff9800));
+  }
+
+  @override
+  bool shouldRepaint(covariant _PinnedInstanceMarkerPainter oldDelegate) {
+    return false;
   }
 }
 

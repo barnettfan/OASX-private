@@ -22,6 +22,8 @@ final Map<String, String> _us_ui = {
   I18n.warning: 'Warning',
   I18n.connecting: 'Connecting',
   I18n.cancel: 'Cancel',
+  I18n.pinScript: 'Pin',
+  I18n.unpinScript: 'Unpin',
   I18n.confirm: 'Confirm',
   I18n.retry: 'Retry',
   I18n.selectAll: 'Select all',
